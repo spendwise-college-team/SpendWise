@@ -10,7 +10,9 @@ import "./App.css";
 const money = (value) =>
   "₹" + Number(value).toLocaleString("en-IN");
 
-const API = "http://localhost:5000/api";
+// Set VITE_API_URL on Vercel to https://YOUR-RAILWAY-DOMAIN/api.
+// Vite embeds this public URL at build time. Local development keeps working.
+const API = (import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace(/\/+$/, "");
 async function request(path, options) {
   const token = sessionStorage.getItem('spendwise_token');
   const res = await fetch(API + path, {...options, headers:{...options?.headers,...(token ? {Authorization:`Bearer ${token}`} : {})}});
